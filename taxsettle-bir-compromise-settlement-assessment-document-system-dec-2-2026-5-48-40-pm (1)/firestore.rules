@@ -1,0 +1,212 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global Default-Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Pillar 3: Primitive Definitions
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'ajianna.al@gmail.com'
+      );
+    }
+
+    // Pillar 2: Validation Blueprints
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'registeredBusinessName', 'tradeName',
+          'tin', 'rdoNumber', 'businessAddress', 'businessSector',
+          'taxpayerType', 'businessOrganization', 'contactNumber',
+          'privacyConsentAt', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 160
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && (!('registeredBusinessName' in data) || (data.registeredBusinessName is string && data.registeredBusinessName.size() <= 200))
+        && (!('tradeName' in data) || (data.tradeName is string && data.tradeName.size() <= 200))
+        && (!('tin' in data) || (data.tin is string && data.tin.size() <= 32))
+        && (!('rdoNumber' in data) || (data.rdoNumber is string && data.rdoNumber.size() <= 32))
+        && (!('businessAddress' in data) || (data.businessAddress is string && data.businessAddress.size() <= 300))
+        && (!('businessSector' in data) || (data.businessSector is string && data.businessSector.size() <= 120))
+        && (!('taxpayerType' in data) || (data.taxpayerType is string && data.taxpayerType.size() <= 80))
+        && (!('businessOrganization' in data) || (data.businessOrganization is string && data.businessOrganization.size() <= 80))
+        && (!('contactNumber' in data) || (data.contactNumber is string && data.contactNumber.size() <= 40))
+        && (!('privacyConsentAt' in data) || (data.privacyConsentAt is string && data.privacyConsentAt.size() <= 64))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAssessmentRecord(data, userId, assessmentId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'referenceNumber', 'status', 'currentStep',
+          'checklistVersion', 'downloadCount', 'payload', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'referenceNumber', 'status', 'currentStep',
+          'applicantName', 'businessName', 'businessSector', 'taxpayerType',
+          'selectedGroundLabel', 'outcomeCode', 'totalBasicTax',
+          'totalCompromiseAmount', 'checklistVersion', 'downloadCount',
+          'lastDownloadedAt', 'payload', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == assessmentId && isValidId(data.id)
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.referenceNumber is string && data.referenceNumber.size() >= 3 && data.referenceNumber.size() <= 64
+        && data.status is string && (data.status == 'in_progress' || data.status == 'completed')
+        && data.currentStep is int && data.currentStep >= 1 && data.currentStep <= 6
+        && (!('applicantName' in data) || (data.applicantName is string && data.applicantName.size() <= 160))
+        && (!('businessName' in data) || (data.businessName is string && data.businessName.size() <= 200))
+        && (!('businessSector' in data) || (data.businessSector is string && data.businessSector.size() <= 120))
+        && (!('taxpayerType' in data) || (data.taxpayerType is string && data.taxpayerType.size() <= 80))
+        && (!('selectedGroundLabel' in data) || (data.selectedGroundLabel is string && data.selectedGroundLabel.size() <= 120))
+        && (!('outcomeCode' in data) || (data.outcomeCode is string && data.outcomeCode.size() <= 64))
+        && (!('totalBasicTax' in data) || (data.totalBasicTax is number && data.totalBasicTax >= 0))
+        && (!('totalCompromiseAmount' in data) || (data.totalCompromiseAmount is number && data.totalCompromiseAmount >= 0))
+        && data.checklistVersion is string && data.checklistVersion.size() >= 1 && data.checklistVersion.size() <= 32
+        && data.downloadCount is int && data.downloadCount >= 0 && data.downloadCount <= 100000
+        && (!('lastDownloadedAt' in data) || (data.lastDownloadedAt is string && data.lastDownloadedAt.size() <= 64))
+        && data.payload is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLegalReference(data, ruleId) {
+      return data.keys().hasAll([
+          'id', 'issuanceNumber', 'title', 'officialSourceUrl',
+          'lastVerifiedDate', 'verifiedBy', 'isVerified', 'category', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'issuanceNumber', 'section', 'title', 'summaryFil',
+          'officialSourceUrl', 'effectivityDate', 'lastVerifiedDate',
+          'verifiedBy', 'isVerified', 'category', 'updatedAt'
+        ])
+        && data.id is string && data.id == ruleId && isValidId(data.id)
+        && data.issuanceNumber is string && data.issuanceNumber.size() >= 2 && data.issuanceNumber.size() <= 80
+        && (!('section' in data) || (data.section is string && data.section.size() <= 120))
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 220
+        && (!('summaryFil' in data) || (data.summaryFil is string && data.summaryFil.size() <= 1000))
+        && data.officialSourceUrl is string && data.officialSourceUrl.size() <= 300
+        && (!('effectivityDate' in data) || (data.effectivityDate is string && data.effectivityDate.size() <= 40))
+        && data.lastVerifiedDate is string && data.lastVerifiedDate.size() <= 40
+        && data.verifiedBy is string && data.verifiedBy.size() <= 160
+        && data.isVerified is bool
+        && data.category is string && (
+          data.category == 'rates' || data.category == 'exclusions' ||
+          data.category == 'documents' || data.category == 'forms' ||
+          data.category == 'contacts' || data.category == 'procedures'
+        )
+        && data.updatedAt is timestamp;
+    }
+
+    // Collection: /users/{userId} (PII Isolated, Owner-Only)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'email', 'registeredBusinessName', 'tradeName',
+          'tin', 'rdoNumber', 'businessAddress', 'businessSector',
+          'taxpayerType', 'businessOrganization', 'contactNumber',
+          'privacyConsentAt', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      // Subcollection: /users/{userId}/assessments/{assessmentId}
+      match /assessments/{assessmentId} {
+        allow get: if isValidId(userId) && isValidId(assessmentId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (
+          (isSignedIn() && resource.data.ownerId == request.auth.uid && userId == request.auth.uid) ||
+          isAdmin()
+        );
+        allow create: if isValidId(userId) && isValidId(assessmentId)
+          && isOwner(userId)
+          && isValidAssessmentRecord(incoming(), userId, assessmentId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(assessmentId)
+          && isOwner(userId)
+          && isValidAssessmentRecord(incoming(), userId, assessmentId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'currentStep', 'applicantName', 'businessName',
+              'businessSector', 'taxpayerType', 'selectedGroundLabel',
+              'outcomeCode', 'totalBasicTax', 'totalCompromiseAmount',
+              'checklistVersion', 'payload', 'updatedAt'
+            ]) ||
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'downloadCount', 'lastDownloadedAt', 'updatedAt'
+            ])
+          );
+        allow delete: if isValidId(userId) && isValidId(assessmentId) && isOwner(userId);
+      }
+    }
+
+    // Collection: /legalReferences/{ruleId}
+    match /legalReferences/{ruleId} {
+      allow get: if isValidId(ruleId) && (resource.data.isVerified == true || isAdmin());
+      allow list: if resource.data.isVerified == true || isAdmin();
+      allow create: if isValidId(ruleId)
+        && isAdmin()
+        && isValidLegalReference(incoming(), ruleId)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(ruleId)
+        && isAdmin()
+        && isValidLegalReference(incoming(), ruleId)
+        && incoming().id == existing().id
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'issuanceNumber', 'section', 'title', 'summaryFil',
+          'officialSourceUrl', 'effectivityDate', 'lastVerifiedDate',
+          'verifiedBy', 'isVerified', 'category', 'updatedAt'
+        ]);
+      allow delete: if isValidId(ruleId) && isAdmin();
+    }
+
+    // Collection: /admins/{adminId}
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+  }
+}

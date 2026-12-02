@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaxSettle — BIR Compromise Settlement Assessment &amp; Document System</title>
+  <meta
+    name="description"
+    content="TaxSettle: Pang-edukasyong gabay at paunang sistema ng pagsusuri para sa BIR Compromise Settlement sa ilalim ng Section 204(A) NIRC at RR No. 30-2002."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bir-navy: #0b2d5b;
+      --bir-navy-dark: #071e3f;
+      --bir-navy-light: #133c73;
+      --bir-red: #b91c1c;
+      --bir-gold: #ca8a04;
+      --bir-gold-soft: #fef9c3;
+      --bg-white: #ffffff;
+      --bg-slate: #f8fafc;
+      --border-slate: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --font-display: 'Impact', 'Oswald', system-ui, sans-serif;
+      --font-body: 'Glacial Indifference', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius: 12px;
+      --max-width: 1120px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background-color: var(--bg-white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--bir-gold);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    /* Header Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-slate);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.05em;
+      color: var(--bir-navy);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-block: 6px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--bir-navy);
+      border-bottom-color: var(--bir-navy);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bir-navy);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 11px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--bir-navy);
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 44px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--bir-navy-light);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--bir-navy);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 11px 20px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-slate);
+      border-color: var(--bir-navy);
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border-slate);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--bir-navy);
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 20px 20px;
+      border-top: 1px solid var(--border-slate);
+      background: #ffffff;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .mobile-drawer a:hover {
+      background: var(--bg-slate);
+      color: var(--bir-navy);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-block: 56px 48px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--border-slate);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--bir-red);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+      color: var(--bir-navy);
+      margin-bottom: 14px;
+    }
+
+    .hero-tagline {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-card {
+      background: #ffffff;
+      border: 1px solid var(--border-slate);
+      border-top: 4px solid var(--bir-navy);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .hero-card h2 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--bir-navy);
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .stat-list {
+      display: grid;
+      gap: 12px;
+      list-style: none;
+    }
+
+    .stat-item {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--bg-slate);
+      border: 1px solid var(--border-slate);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--bir-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-text {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: 52px;
+      border-bottom: 1px solid var(--border-slate);
+    }
+
+    .section-alt {
+      background-color: var(--bg-slate);
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+      max-width: 720px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      color: var(--bir-navy);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border-slate);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-accent-blue {
+      border-left: 4px solid var(--bir-navy);
+    }
+
+    .card-accent-gold {
+      border-left: 4px solid var(--bir-gold);
+    }
+
+    .card-accent-red {
+      border-left: 4px solid var(--bir-red);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--bir-navy);
+    }
+
+    .card p,
+    .card li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .card ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .legal-ref {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--bir-navy);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    /* Rates Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: #ffffff;
+      border: 1px solid var(--border-slate);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-slate);
+    }
+
+    th {
+      background: var(--bir-navy);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .rate-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--bir-red);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid var(--border-slate);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .faq-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 20px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--bir-navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    .faq-btn:hover {
+      background: var(--bg-slate);
+    }
+
+    .faq-panel {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border-top: 1px solid #f1f5f9;
+      padding-top: 12px;
+    }
+
+    .faq-item.active .faq-panel {
+      display: block;
+    }
+
+    .faq-icon {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--bir-red);
+      flex-shrink: 0;
+    }
+
+    /* RDO Contact Box */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-block: 20px;
+    }
+
+    .contact-box {
+      background: #ffffff;
+      border: 1px solid var(--border-slate);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .contact-box .lbl {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .contact-box .val {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--bir-navy);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Notice & Footer */
+    .disclaimer-box {
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: 1px solid #fde68a;
+      background: #fffbeb;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+
+    .site-footer {
+      background: var(--bir-navy-dark);
+      color: #e2e8f0;
+      padding-block: 28px;
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+      color: #ffffff;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .cards-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links,
+      .header-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cards-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-block: 36px;
+      }
+
+      .section {
+        padding-block: 38px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="TaxSettle Tahanan">
+        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path
+            d="M20 3L6 8.5V19.5C6 28.4 11.9 35.8 20 38C28.1 35.8 34 28.4 34 19.5V8.5L20 3Z"
+            fill="#0B2D5B"
+          />
+          <path
+            d="M20 6L9 10.3V19.4C9 26.5 13.7 32.5 20 34.4C26.3 32.5 31 26.5 31 19.4V10.3L20 6Z"
+            fill="#FFFFFF"
+          />
+          <path d="M13 15.5H27V18H13V15.5ZM13 20.5H22V23H13V20.5Z" fill="#0B2D5B" />
+          <path
+            d="M22.5 25L25 27.5L30 21.5"
+            stroke="#B91C1C"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="20" cy="10.8" r="1.8" fill="#CA8A04" />
+        </svg>
+        <span class="brand-title">TAXSETTLE</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Pangunahing Nabigasyon">
+        <a href="#batayan">Mga Legal na Batayan</a>
+        <a href="#kalkulasyon">Minimum Rates</a>
+        <a href="#mga-form">Mga BIR Form</a>
+        <a href="#rdo-59">Makipag-ugnayan</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a href="https://ais-pre-sdv4wghhqdffm73bf4lqay-44401025934.asia-northeast1.run.app/" class="btn-primary header-cta app-launch-link">Buksan ang TaxSettle System</a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggleBtn"
+        aria-label="Buksan ang menu"
+        aria-expanded="false"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#batayan">Mga Legal na Batayan</a>
+      <a href="#kalkulasyon">Minimum Rates</a>
+      <a href="#mga-form">Mga BIR Form</a>
+      <a href="#rdo-59">Makipag-ugnayan</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://ais-pre-sdv4wghhqdffm73bf4lqay-44401025934.asia-northeast1.run.app/" class="btn-primary app-launch-link" style="margin-top: 6px;">Buksan ang TaxSettle System</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="kicker">Pang-edukasyong Thesis Portfolio · Pilipinas</p>
+          <h1>TAXSETTLE</h1>
+          <p class="hero-tagline">Unawain ang Iyong Opsyon. Ihanda ang Iyong mga Dokumento.</p>
+          <p class="hero-desc">
+            Isang gabay at paunang sistema ng pagsusuri na tumutulong sa mga indibidwal at SME
+            taxpayers na unawain ang BIR Compromise Settlement sa ilalim ng Section 204(A) ng
+            National Internal Revenue Code (NIRC) at Revenue Regulations No. 30-2002.
+          </p>
+          <div class="hero-actions">
+            <a href="https://ais-pre-sdv4wghhqdffm73bf4lqay-44401025934.asia-northeast1.run.app/" class="btn-primary app-launch-link">Simulan ang Pagsusuri sa TaxSettle</a>
+            <a href="https://www.bir.gov.ph/revenue-issuances-details" target="_blank" rel="noopener noreferrer" class="btn-outline">
+              Opisyal na BIR Revenue Regulations
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Buod ng Sistemang TaxSettle">
+          <h2>Tatlong Pangunahing Tungkulin</h2>
+          <ul class="stat-list">
+            <li class="stat-item">
+              <div class="stat-label">1. Legal Screening</div>
+              <div class="stat-text">
+                Sinusuri ang sitwasyon laban sa Doubtful Validity, Financial Incapacity, at mga
+                eksepsiyon sa Section 2 ng RR No. 30-2002.
+              </div>
+            </li>
+            <li class="stat-item">
+              <div class="stat-label">2. Financial Computation</div>
+              <div class="stat-text">
+                Kinakalkula ang minimum compromise amount (10%, 20%, o 40% ng basic assessed tax)
+                para sa bawat uri ng buwis at panahon.
+              </div>
+            </li>
+            <li class="stat-item">
+              <div class="stat-label">3. Trifold Documentary Checklist</div>
+              <div class="stat-text">
+                Gumagawa ng personalized na A4 landscape six-panel printable PDF checklist na
+                handa para sa manu-manong pagmamarka.
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Legal Grounds Section -->
+    <section id="batayan" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Mga Kinikilalang Legal na Batayan</h2>
+          <p class="section-sub">
+            Sa ilalim ng Section 204(A) NIRC at RR No. 30-2002, isang pangunahing batayan lamang ang
+            maaaring gamitin sa bawat aplikasyon para sa Compromise Settlement.
+          </p>
+        </div>
+
+        <div class="cards-2">
+          <article class="card card-accent-blue">
+            <div>
+              <span class="legal-ref">RR No. 30-2002 · Section 3.1</span>
+              <h3 style="margin-top: 10px;">1. Doubtful Validity of the Assessment</h3>
+              <p style="margin-top: 8px;">
+                Ginagamit kapag may makatwirang batayan sa batas o katotohanan upang kuwestiyunin
+                ang pagiging wasto ng tax assessment:
+              </p>
+              <ul style="margin-top: 10px;">
+                <li>Arbitrary assessment na walang sapat na legal o factual na batayan</li>
+                <li>Jeopardy assessment o kawalan ng natanggap na opisyal na notice</li>
+                <li>Depektibong demand notice o kuwestiyonableng waiver ng prescription</li>
+                <li>Aktwal na pagkakamaling aritmetika o hindi naisamang naunang bayad</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card card-accent-gold">
+            <div>
+              <span class="legal-ref">RR No. 30-2002 · Section 3.2 &amp; Section 5</span>
+              <h3 style="margin-top: 10px;">2. Financial Incapacity to Pay</h3>
+              <p style="margin-top: 8px;">
+                Ginagamit kapag kinikilala ang utang sa buwis ngunit may dokumentadong ebidensiyang
+                walang kakayahang magbayad nang buo:
+              </p>
+              <ul style="margin-top: 10px;">
+                <li>Zero o Negative Adjusted Net Worth (may nakatakdang accounting adjustments)</li>
+                <li>Pormal nang nabuwag (dissolved) o matagal nang hindi nag-o-operate na kompanya</li>
+                <li>Hindi bababa sa 50% Capital Impairment dahil sa surplus/earnings deficit</li>
+                <li>Kinakailangan ang written bank secrecy waiver at sworn no-TCC/refund statement</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="disclaimer-box">
+          <strong>Paalala sa mga Kasong Hindi Pinahihintulutan (Section 2, RR No. 30-2002):</strong>
+          Karaniwang hindi sakop ng compromise ang mga kaso ng withholding tax (maliban kung may
+          malinaw na legal na dudang sumasaklaw sa obligasyong mag-withhold), mga assessment na may
+          natuklasang pandaraya (fraud), at mga kasong kriminal na naisampa na sa hukuman.
+        </div>
+      </div>
+    </section>
+
+    <!-- Rates Table Section -->
+    <section id="kalkulasyon" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Mga Itinakdang Minimum Compromise Rates</h2>
+          <p class="section-sub">
+            Kinakalkula ang halaga sa bawat uri ng buwis gamit ang pormulang:
+            <strong>Minimum Compromise Amount = Basic Assessed Tax &times; Applicable Rate</strong>.
+            Sa ilalim ng <strong>RR No. 9-2013</strong>, kailangang bayaran nang buo ang iniaalok na
+            halaga sa oras ng pagsusumite.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Batayan / Kalagayan ng Aplikante</th>
+                <th>Legal na Sanggunian</th>
+                <th>Minimum Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Doubtful Validity of the Assessment (karaniwang minimum)</td>
+                <td>RR No. 30-2002, Sec. 4.2</td>
+                <td class="rate-num">40%</td>
+              </tr>
+              <tr>
+                <td>Indibidwal na walang pinagkukunan ng kita o pasok sa salary/asset rules</td>
+                <td>RR No. 30-2002, Sec. 4.1.1</td>
+                <td class="rate-num">10%</td>
+              </tr>
+              <tr>
+                <td>Zero Net Worth o Negative Net Worth (Adjusted)</td>
+                <td>RR No. 30-2002, Sec. 4.1.3</td>
+                <td class="rate-num">10%</td>
+              </tr>
+              <tr>
+                <td>Kompanyang hindi nag-o-operate nang hindi bababa sa tatlong (3) taon</td>
+                <td>RR No. 30-2002, Sec. 4.1.2(c)</td>
+                <td class="rate-num">10%</td>
+              </tr>
+              <tr>
+                <td>Pormal nang nabuwag na korporasyon o non-operating (&lt; 3 taon) / Insolvent</td>
+                <td>RR No. 30-2002, Sec. 4.1.2</td>
+                <td class="rate-num">20%</td>
+              </tr>
+              <tr>
+                <td>Capital Impairment na hindi bababa sa 50% dahil sa surplus/earnings deficit</td>
+                <td>RR No. 30-2002, Sec. 4.1.2(d)</td>
+                <td class="rate-num">40%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIR Forms Reference Section (Strictly verified links only) -->
+    <section id="mga-form" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Mga Pangunahing BIR Forms at Sanggunian</h2>
+          <p class="section-sub">
+            Tanging mga form na aktwal na matatagpuan sa opisyal na direktoryo ng BIR ang may
+            direktang link. Ang mga dokumentong pasulat na inihahanda ng taxpayer ay walang
+            downloadable template sa website ng BIR.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <article class="card card-accent-blue">
+            <div>
+              <span class="legal-ref">BIR Form No. 0605</span>
+              <h3 style="margin-top: 10px;">Payment Form</h3>
+              <p style="margin-top: 8px;">
+                Ginagamit sa pagbabayad ng mga buwis, deficiency assessment, o bayaring hindi
+                nangangailangan ng hiwalay na tax return, alinsunod sa tagubilin ng receiving RDO.
+              </p>
+            </div>
+            <a
+              href="https://www.bir.gov.ph/bir-forms#payment-forms"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline"
+            >
+              Tingnan sa BIR Payment Forms
+            </a>
+          </article>
+
+          <article class="card card-accent-blue">
+            <div>
+              <span class="legal-ref">BIR Forms 1701 / 1702 / 2550Q / 2551Q</span>
+              <h3 style="margin-top: 10px;">Mga Return ng Buwis</h3>
+              <p style="margin-top: 8px;">
+                Mga kaukulang Income Tax, VAT, at Percentage Tax Returns na sumusuporta sa
+                pagsusuri ng assessment o bilang patunay ng naunang pagbabayad at kita.
+              </p>
+            </div>
+            <a
+              href="https://www.bir.gov.ph/bir-forms"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline"
+            >
+              Opisyal na BIR Forms Directory
+            </a>
+          </article>
+
+          <article class="card card-accent-red">
+            <div>
+              <span class="legal-ref">Taxpayer-Prepared Documents</span>
+              <h3 style="margin-top: 10px;">Written Offer &amp; Bank Waiver</h3>
+              <p style="margin-top: 8px;">
+                Walang nakatakdang iisang downloadable form sa website ng BIR para sa Written Offer
+                at Written Waiver of Secrecy of Bank Deposits (Sec. 5, RR No. 30-2002); inihahanda
+                ito nang pasulat ng aplikante.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact RDO 59 Section -->
+    <section id="rdo-59" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Makipag-ugnayan sa BIR RDO No. 59</h2>
+          <p class="section-sub">
+            BIR Revenue District Office No. 59 – Lipa City, East Batangas · BIR Building, Barangay
+            Marawoy, Lipa City, Batangas, Philippines
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <span class="lbl">RDO Office / ONETT</span>
+            <a href="tel:0437563806" class="val">(043) 756-3806</a>
+          </div>
+          <div class="contact-box">
+            <span class="lbl">Assessment Section</span>
+            <a href="tel:0437566954" class="val">(043) 756-6954</a>
+          </div>
+          <div class="contact-box">
+            <span class="lbl">Collection Section</span>
+            <a href="tel:0433339443" class="val">(043) 333-9443</a>
+          </div>
+          <div class="contact-box">
+            <span class="lbl">Client Support Services</span>
+            <a href="tel:0437572657" class="val">(043) 757-2657</a>
+          </div>
+          <div class="contact-box">
+            <span class="lbl">Opisyal na Email</span>
+            <a href="mailto:rdo_59@bir.gov.ph" class="val">rdo_59@bir.gov.ph</a>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="https://www.bir.gov.ph/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Opisyal na Website ng BIR
+          </a>
+          <a
+            href="https://web-services.bir.gov.ph/eappointment/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline"
+          >
+            RDO 59 eAppointment Portal
+          </a>
+        </div>
+
+        <div class="disclaimer-box">
+          <strong>Paalala sa eAppointment:</strong> Ang RDO 59 eAppointment portal ay may mga
+          nakatakdang kategorya ng serbisyo lamang at maaaring hindi nakalista ang Compromise
+          Settlement. Makipag-ugnayan muna nang direkta sa RDO 59 upang makumpirma ang tamang
+          receiving section at iskedyul.
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Mga Madalas Itanong (FAQ)</h2>
+          <p class="section-sub">
+            Maikling paliwanag tungkol sa mga patakaran at proseso ng BIR Compromise Settlement.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item active">
+            <button type="button" class="faq-btn" aria-expanded="true">
+              <span>Kailan kailangang bayaran ang halagang iniaalok sa Compromise Settlement?</span>
+              <span class="faq-icon">−</span>
+            </button>
+            <div class="faq-panel">
+              Sa ilalim ng Revenue Regulations No. 9-2013, ang buong halagang iniaalok ay dapat
+              bayaran agad sa oras ng pagsusumite (upon filing) ng aplikasyon. Hindi ipoproseso ng
+              BIR ang aplikasyon kung walang patunay ng buong bayad. Kung hindi maaprubahan, ang
+              halagang ibinayad ay ibabawas sa kabuuang natitirang utang sa buwis.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Maaari bang isama ang parehong Doubtful Validity at Financial Incapacity sa iisang aplikasyon?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              Hindi. Isang pangunahing legal na batayan lamang ang maaaring gamitin sa isang
+              aplikasyon. Tutulungan ka ng interactive assessment ng TaxSettle na tukuyin at piliin
+              ang mas akmang batayan bago gumawa ng kalkulasyon at checklist.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Sino ang nag-aapruba ng Compromise Settlement application?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              Bagama’t isinusumite ang mga dokumento sa iyong RDO (hal. RDO No. 59 Lipa City), ang
+              awtoridad na mag-apruba ay nakasalalay sa statutory approval structure ng Regional
+              Evaluation Board (REB) o National Evaluation Board (NEB) alinsunod sa RR No. 8-2004
+              at RR No. 30-2002.
+            </div>
+          </div>
+        </div>
+
+        <div class="disclaimer-box" style="margin-top: 28px;">
+          <strong>Opisyal na Paunawa:</strong> Ang TaxSettle ay isang pang-edukasyong proyekto
+          bilang undergraduate thesis output at hindi opisyal na aplikasyon ng Bureau of Internal
+          Revenue. Ang mga resulta nito ay paunang pagsusuri lamang at hindi katumbas ng opisyal na
+          desisyon o pag-apruba ng BIR.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 TaxSettle Thesis Project · Pilipinas · Beripikado: Mayo 2026</span>
+      <div class="footer-links">
+        <a href="https://ais-pre-sdv4wghhqdffm73bf4lqay-44401025934.asia-northeast1.run.app/" class="app-launch-link">Buksan ang Web App</a>
+        <a href="https://www.bir.gov.ph/" target="_blank" rel="noopener noreferrer">BIR Official Portal</a>
+        <a href="https://www.bir.gov.ph/revenue-issuances-details" target="_blank" rel="noopener noreferrer">Revenue Regulations</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('menuToggleBtn');
+      var drawer = document.getElementById('mobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isOpen = drawer.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        drawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            drawer.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      document.querySelectorAll('.faq-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.faq-item');
+          var isActive = item.classList.toggle('active');
+          btn.setAttribute('aria-expanded', String(isActive));
+          var icon = btn.querySelector('.faq-icon');
+          if (icon) icon.textContent = isActive ? '−' : '+';
+        });
+      });
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        document.querySelectorAll('.app-launch-link').forEach(function (el) {
+          el.setAttribute('href', window.location.origin + '/');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

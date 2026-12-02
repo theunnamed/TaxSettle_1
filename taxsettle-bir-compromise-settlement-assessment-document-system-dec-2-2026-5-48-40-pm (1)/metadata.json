@@ -1,0 +1,6 @@
+{
+  "name": "TaxSettle — BIR Compromise Settlement Assessment & Document System",
+  "description": "Pang-edukasyong plataporma para sa paunang pagsusuri, pagkalkula, at paggawa ng personalized na trifold documentary checklist para sa BIR Compromise Settlement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

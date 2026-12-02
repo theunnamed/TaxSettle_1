@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Impact', 'Oswald', sans-serif;
+    --font-sans: 'Glacial Indifference', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --bir-navy: #0B2D5B;
+    --bir-blue: #133C73;
+    --bir-red: #B91C1C;
+    --bir-gold: #CA8A04;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: #0F172A;
+    line-height: 1.6;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.015em;
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Accessible focus ring */
+*:focus-visible {
+  outline: 2px solid #0B2D5B;
+  outline-offset: 2px;
+}
+
+/* Smooth reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print Stylesheet for A4 Landscape Trifold & Full-Length Checklist */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 5mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .trifold-sheet {
+    page-break-after: always;
+    break-after: page;
+    width: 100%;
+    min-height: 196mm;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #CBD5E1;
+  }
+
+  .trifold-grid {
+    flex: 1;
+    min-height: 196mm !important;
+  }
+
+  .trifold-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}

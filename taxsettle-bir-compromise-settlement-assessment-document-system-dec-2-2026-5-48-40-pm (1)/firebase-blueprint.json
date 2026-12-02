@@ -1,0 +1,280 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile and business registration defaults for an authenticated TaxSettle user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "registeredBusinessName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "tradeName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "tin": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "rdoNumber": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "businessAddress": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "businessSector": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "taxpayerType": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "businessOrganization": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "contactNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "privacyConsentAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "object",
+          "description": "Firestore serverTimestamp"
+        },
+        "updatedAt": {
+          "type": "object",
+          "description": "Firestore serverTimestamp"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "AssessmentRecord": {
+      "title": "AssessmentRecord",
+      "description": "A single saved TaxSettle preliminary assessment, calculation, and documentary checklist record.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "referenceNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["in_progress", "completed"]
+        },
+        "currentStep": {
+          "type": "integer"
+        },
+        "applicantName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "businessName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "businessSector": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "taxpayerType": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "selectedGroundLabel": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "outcomeCode": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "totalBasicTax": {
+          "type": "number"
+        },
+        "totalCompromiseAmount": {
+          "type": "number"
+        },
+        "checklistVersion": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "downloadCount": {
+          "type": "integer"
+        },
+        "lastDownloadedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "payload": {
+          "type": "object",
+          "description": "Structured assessment state (screening, business profile, tax records, adaptive answers, checklist IDs)"
+        },
+        "createdAt": {
+          "type": "object",
+          "description": "Firestore serverTimestamp"
+        },
+        "updatedAt": {
+          "type": "object",
+          "description": "Firestore serverTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "referenceNumber",
+        "status",
+        "currentStep",
+        "checklistVersion",
+        "downloadCount",
+        "payload",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LegalReferenceUpdate": {
+      "title": "LegalReferenceUpdate",
+      "description": "Verified or draft legal issuance and rate registry managed by authorized TaxSettle maintainers.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "issuanceNumber": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "section": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 220
+        },
+        "summaryFil": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "officialSourceUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "effectivityDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lastVerifiedDate": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "verifiedBy": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "isVerified": {
+          "type": "boolean"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["rates", "exclusions", "documents", "forms", "contacts", "procedures"]
+        },
+        "updatedAt": {
+          "type": "object",
+          "description": "Firestore serverTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "issuanceNumber",
+        "title",
+        "officialSourceUrl",
+        "lastVerifiedDate",
+        "verifiedBy",
+        "isVerified",
+        "category",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Lookup table for authorized legal-update maintainers.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "grantedAt": {
+          "type": "object"
+        }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only private user profile and business registration defaults."
+    },
+    "/users/{userId}/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/AssessmentRecord" },
+      "description": "Owner-only saved preliminary assessments, calculator summaries, and generated checklist histories."
+    },
+    "/legalReferences/{ruleId}": {
+      "schema": { "$ref": "#/entities/LegalReferenceUpdate" },
+      "description": "Publicly readable verified legal updates; admin-only writes with strict verification metadata."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin maintainer allowlist."
+    }
+  }
+}
